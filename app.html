@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeadPilot AI — MVP Demo (sign-in, scoring, booking, test checkout)</title>
+<meta name="description" content="Interactive LeadPilot AI MVP: demo sign-in, AI-style lead scoring, instant reply drafts, booking slots and Stripe test-mode checkout.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="index.html">LeadPilot <span>AI</span></a>
+  <div class="links">
+    <a href="index.html">Waitlist</a>
+    <a href="app.html" aria-current="page">Live MVP Demo</a>
+    <a href="pitch.html">Pitch Deck</a>
+    <a href="#checkout">Checkout</a>
+  </div>
+</div></nav>
+
+<main class="wrap">
+  <section style="padding-bottom:8px">
+    <span class="pill">Task 3 · Functional MVP · <b>Demo + Stripe test mode</b></span>
+    <h2 style="margin-top:14px">Lead inbox, scoring &amp; booking</h2>
+    <p class="sub">Sign in with any name/email (demo session, stored only in your browser), add a lead,
+    and watch LeadPilot score it, draft the instant reply and offer booking slots.</p>
+    <div class="testbanner">🧪 <b>TEST MODE:</b> this MVP runs 100% in your browser. Checkout accepts only
+      Stripe's published test card <span class="mono">4242 4242 4242 4242</span> — no real money moves, ever.</div>
+  </section>
+
+  <section id="signin-section" style="padding-top:24px">
+    <div class="card" style="max-width:520px">
+      <h3>🔐 Demo sign-in</h3>
+      <p id="session-line">Not signed in.</p>
+      <form id="signin-form" novalidate>
+        <label for="si-name">Your name</label>
+        <input id="si-name" autocomplete="name" placeholder="Alex Rivera">
+        <label for="si-biz">Business name</label>
+        <input id="si-biz" placeholder="Rivera HVAC &amp; Plumbing">
+        <label for="si-email">Email</label>
+        <input id="si-email" type="email" autocomplete="email" placeholder="alex@riverahvac.com">
+        <p class="err" id="si-msg" role="status" aria-live="polite"></p>
+        <button class="btn" type="submit">Sign in to demo</button>
+        <button class="btn ghost" type="button" id="signout" hidden>Sign out</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="stats" id="stats" aria-label="Dashboard statistics"></div>
+
+  <section style="padding-top:8px"><div class="grid g2" style="align-items:start">
+    <div class="card">
+      <h3>➕ Simulate a new lead</h3>
+      <p>As if it just arrived from your website form.</p>
+      <form id="lead-form" novalidate>
+        <label for="ld-name">Customer name</label><input id="ld-name" placeholder="Sarah Mitchell">
+        <label for="ld-email">Email</label><input id="ld-email" type="email" placeholder="sarah@example.com">
+        <label for="ld-phone">Phone</label><input id="ld-phone" placeholder="+1 555 010 2233">
+        <label for="ld-service">Service</label>
+        <select id="ld-service">
+          <option value="hvac">HVAC</option><option value="plumbing">Plumbing</option>
+          <option value="electrical">Electrical</option><option value="other">Other home service</option>
+        </select>
+        <label for="ld-urgency">Urgency</label>
+        <select id="ld-urgency">
+          <option value="emergency">Emergency — today</option><option value="today">Today</option>
+          <option value="this_week">This week</option><option value="flexible">Flexible / quote</option>
+        </select>
+        <label for="ld-budget">Budget (USD, optional)</label><input id="ld-budget" type="number" min="0" placeholder="350">
+        <label for="ld-message">Message</label>
+        <textarea id="ld-message" rows="3" placeholder="Our AC stopped cooling and the house is heating up. Can someone come today?"></textarea>
+        <p class="err" id="ld-msg" role="status" aria-live="polite"></p>
+        <button class="btn" type="submit">Receive + score lead ⚡</button>
+      </form>
+    </div>
+    <div>
+      <h3 style="margin-top:6px">📥 Lead inbox <span class="pill" id="inbox-count"></span></h3>
+      <div id="inbox"></div>
+    </div>
+  </div></section>
+
+  <section id="checkout">
+    <h2>Upgrade — test checkout</h2>
+    <p class="sub">Same plans as the landing page. This is the Stripe <b>test-mode</b> flow:
+    use card <span class="mono">4242 4242 4242 4242</span>, any future expiry, any 3-digit CVC.</p>
+    <div class="grid g2">
+      <div class="card plan featured"><span class="badge">MOST POPULAR</span><h3>Pro</h3>
+        <div class="price">$49 <small>/ month</small></div>
+        <ul class="ticks"><li>Unlimited lead capture</li><li>AI scoring + instant replies</li><li>Booking + follow-ups</li></ul>
+        <button class="btn buy" data-plan="pro" type="button">Buy Pro — test checkout</button></div>
+      <div class="card plan"><h3>Lifetime</h3>
+        <div class="price">$490 <small>one-time launch offer</small></div>
+        <ul class="ticks"><li>Everything in Pro, forever</li><li>No monthly fees</li><li>Founding-member perks</li></ul>
+        <button class="btn ghost buy" data-plan="lifetime" type="button">Buy Lifetime — test checkout</button></div>
+    </div>
+    <div id="receipt-zone" style="margin-top:26px"></div>
+  </section>
+</main>
+
+<dialog id="checkout-dialog" aria-labelledby="co-title">
+  <h3 id="co-title">Checkout</h3>
+  <p class="testbanner" style="font-size:.9rem">🧪 Stripe TEST MODE — test card
+    <span class="mono">4242 4242 4242 4242</span> only. No real charge.</p>
+  <form id="checkout-form" novalidate>
+    <label for="co-name">Name on card</label><input id="co-name" autocomplete="cc-name" placeholder="Alex Rivera">
+    <label for="co-card">Card number</label>
+    <input id="co-card" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div><label for="co-expiry">Expiry (MM/YY)</label><input id="co-expiry" placeholder="12/28"></div>
+      <div><label for="co-cvc">CVC</label><input id="co-cvc" inputmode="numeric" placeholder="123"></div>
+    </div>
+    <p class="err" id="co-msg" role="status" aria-live="polite"></p>
+    <button class="btn" type="submit" id="co-pay" style="width:100%">Pay</button>
+    <button class="btn ghost" type="button" id="co-cancel" style="width:100%;margin-top:10px">Cancel</button>
+  </form>
+</dialog>
+
+<footer><div class="wrap">
+  LeadPilot AI MVP · Datheon Task 3 · Demo data is sample data, clearly labelled ·
+  <a href="index.html">Waitlist</a> · <a href="pitch.html">Pitch deck</a> ·
+  Built by Hamid Raza (DT-2026-4OH9B)
+</div></footer>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

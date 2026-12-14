@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeadPilot AI — Investor Pitch Deck (10 slides)</title>
+<meta name="description" content="LeadPilot AI pitch: AI lead qualification and instant follow-up for home-service businesses. Problem, market, product, pricing, unit economics, roadmap, ask.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="index.html">LeadPilot <span>AI</span></a>
+  <div class="links">
+    <a href="index.html">Waitlist</a><a href="app.html">Live MVP Demo</a>
+    <a href="pitch.html" aria-current="page">Pitch Deck</a>
+    <span class="pill" id="slide-pos">Slide 1 / 10 · use ← → keys</span>
+  </div>
+</div></nav>
+
+<main class="wrap" id="deck">
+  <section class="slide"><span class="kicker">01 · LeadPilot AI</span>
+    <h2>The first company to reply wins the job.<br><span style="color:var(--green)">We make sure it's you.</span></h2>
+    <p class="big">AI lead qualification, instant follow-up and booking for HVAC, plumbing and
+    electrical businesses. By Hamid Raza / FrontFlow Labs.</p>
+    <p><a class="btn" href="app.html">Try the live MVP</a> <a class="btn ghost" href="index.html">Join the waitlist</a></p>
+  </section>
+
+  <section class="slide"><span class="kicker">02 · Problem</span>
+    <h2>Owners are on the tools.<br>Leads go cold in minutes.</h2>
+    <p class="big">Home-service buyers contact 2–3 companies and hire the first responder. Enquiries
+    arriving during jobs or after hours wait hours for a reply — and the work goes to a competitor.
+    There is no scoring, no follow-up system, no visibility into which lead was worth $2,000.</p>
+  </section>
+
+  <section class="slide"><span class="kicker">03 · Solution</span>
+    <h2>Capture → Score → Reply → Book. Automatically.</h2>
+    <div class="grid g3">
+      <div class="card"><h3>📥 Capture</h3><p>Web form, chat, Google messages and ad lead forms into one inbox.</p></div>
+      <div class="card"><h3>⚡ Score + reply</h3><p>Urgency, budget, service fit and contact quality scored instantly; personal reply in under 60 seconds (design target).</p></div>
+      <div class="card"><h3>📅 Book + follow up</h3><p>Customer picks a slot, owner gets alerted, no-replies get Day 2 / Day 5 follow-ups.</p></div>
+    </div>
+  </section>
+
+  <section class="slide"><span class="kicker">04 · Product (working today)</span>
+    <h2>Not a mockup — a working MVP.</h2>
+    <p class="big">Demo sign-in, live lead scoring engine, instant reply drafts, booking slots and
+    Stripe test-mode checkout — all running in the browser on this site. Built on a published
+    180-node, 5-workflow n8n lead agent validated on 20 simulated test leads.</p>
+    <p><a class="btn" href="app.html">Open the MVP →</a></p>
+  </section>
+
+  <section class="slide"><span class="kicker">05 · Market (estimates, assumptions stated)</span>
+    <h2>A large, fragmented, underserved market.</h2>
+    <div class="grid g3">
+      <div class="card"><div class="num">$294M</div><p><b>TAM</b> — ~500k US firms in target trades × $49/mo × 12 (estimate)</p></div>
+      <div class="card"><div class="num">$35M</div><p><b>SAM</b> — ~60k firms with web lead flow &amp; 2–20 staff, English-speaking markets (estimate)</p></div>
+      <div class="card"><div class="num">$1.2M</div><p><b>SOM (Year 1–2 goal)</b> — 2,000 Pro customers × $49/mo ≈ $1.18M ARR (target, not traction)</p></div>
+    </div>
+    <p class="big" style="font-size:.95rem">Full math and assumptions: task-1-idea-validation/UNIT-ECONOMICS.md</p>
+  </section>
+
+  <section class="slide"><span class="kicker">06 · Business model</span>
+    <h2>Simple pricing owners understand.</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Free</h3><div class="price">$0</div><p>Waitlist + demo. Fills the funnel.</p></div>
+      <div class="card"><h3>Pro</h3><div class="price">$49<small>/mo</small></div><p>Unlimited capture, scoring, replies, booking, follow-ups.</p></div>
+      <div class="card"><h3>Lifetime</h3><div class="price">$490<small> one-time</small></div><p>Launch offer. Funds launch, rewards founders, capped window.</p></div>
+    </div>
+    <p class="big">One recovered job typically pays for a year of Pro.</p>
+  </section>
+
+  <section class="slide"><span class="kicker">07 · Unit economics (modelled)</span>
+    <h2>Healthy at small scale.</h2>
+    <div class="grid g3">
+      <div class="card"><div class="num">$1,176</div><p><b>LTV</b> — $49/mo × 24-month assumed lifetime, before churn adjustment</p></div>
+      <div class="card"><div class="num">≤ $150</div><p><b>CAC ceiling</b> — target via Product Hunt, communities, partner outreach (not yet measured)</p></div>
+      <div class="card"><div class="num">~3 mo</div><p><b>Payback</b> — at ceiling CAC and ~85% gross margin assumption</p></div>
+    </div>
+    <p class="big" style="font-size:.95rem">Model + calculator: task-1-idea-validation/unit_economics.py — all inputs are labelled assumptions.</p>
+  </section>
+
+  <section class="slide"><span class="kicker">08 · Traction — honestly</span>
+    <h2>Pre-launch. Zero invented numbers.</h2>
+    <p class="big">What exists today: a working MVP, a waitlist landing page with analytics
+    instrumentation, and published founder proof (n8n lead agent, RAG support agent, public GitHub).
+    What does not exist yet: paying customers or measured reply-time data. The 30-day launch plan
+    turns the waitlist into the first 10 paying businesses — that is the next milestone, stated plainly.</p>
+  </section>
+
+  <section class="slide"><span class="kicker">09 · Roadmap</span>
+    <h2>30 days to first revenue.</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Week 1–2</h3><p>Customer discovery interviews, waitlist launch, Product Hunt teaser, concierge onboarding of first 5 businesses.</p></div>
+      <div class="card"><h3>Week 3</h3><p>Production Stripe, email/SMS reply channels, Google Business Profile capture.</p></div>
+      <div class="card"><h3>Week 4</h3><p>Product Hunt launch, Lifetime window closes, first metrics review vs targets.</p></div>
+    </div>
+  </section>
+
+  <section class="slide"><span class="kicker">10 · The ask</span>
+    <h2>Join the founding cohort.</h2>
+    <p class="big">We're onboarding the first 10 home-service businesses at founding pricing.
+    Investors and partners: the fastest proof is watching the MVP score a lead live.</p>
+    <p><a class="btn" href="index.html">Join the waitlist</a>
+       <a class="btn ghost" href="app.html">Watch the MVP</a></p>
+    <p class="big" style="font-size:.95rem">Hamid Raza · FrontFlow Labs ·
+      <a href="https://www.linkedin.com/in/hamid-raza-b4338938a">LinkedIn</a> ·
+      <a href="https://github.com/hamidraza-bot">GitHub</a> ·
+      <a href="https://ai-portfolio-2026-two.vercel.app">Portfolio</a></p>
+  </section>
+</main>
+
+<footer><div class="wrap">LeadPilot AI pitch deck · Datheon Task 4 · Market and unit-economics figures are
+labelled estimates with stated assumptions — no traction is claimed.
+<span class="noprint">· <button class="btn ghost small" onclick="window.print()">🖨 Print deck</button></span></div></footer>
+
+<script>
+  const slides=[...document.querySelectorAll(".slide")];let cur=0;
+  const pos=document.getElementById("slide-pos");
+  const show=i=>{cur=Math.max(0,Math.min(slides.length-1,i));
+    slides[cur].scrollIntoView({behavior:"smooth"});
+    pos.textContent=`Slide ${cur+1} / ${slides.length} · use ← → keys`;};
+  addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight"||e.key==="PageDown")show(cur+1);
+    if(e.key==="ArrowLeft"||e.key==="PageUp")show(cur-1);});
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){
+    cur=slides.indexOf(en.target);
+    pos.textContent=`Slide ${cur+1} / ${slides.length} · use ← → keys`;}}),{threshold:.55});
+  slides.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
